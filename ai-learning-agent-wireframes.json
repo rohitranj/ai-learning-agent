@@ -1,0 +1,453 @@
+{
+  "project": "AI Learning Agent - Enhanced with AI & Validations",
+  "version": "3.0.0",
+  "created": "2025-09-07",
+  "description": "Enhanced wireframes with AI interaction features and comprehensive UI validations",
+  "architecture": {
+    "frontend": "React + Tailwind CSS",
+    "backend": "FastAPI",
+    "database": "PostgreSQL",
+    "authentication": "Admin-controlled access only",
+    "ai_integration": "OpenAI GPT-4o-mini for chat and content assistance"
+  },
+  "mvp_features": {
+    "core": [
+      "Admin-controlled login with comprehensive validation (no signup)",
+      "Basic note CRUD operations with AI assistance",
+      "Simple organization with categories and AI-powered tag suggestions",
+      "Basic keyword search plus AI chat interface",
+      "Admin user management with validation",
+      "Simple dashboard with basic stats and AI quick access",
+      "Basic profile management with AI preferences",
+      "AI Learning Assistant for notes and concepts",
+      "Real-time form validation and error handling",
+      "AI-enhanced note editing with suggestions"
+    ],
+    "removed": [
+      "Advanced Learning Analytics",
+      "Spaced Repetition System",
+      "AI-Generated Flashcards", 
+      "Semantic Vector Search",
+      "File Attachments",
+      "Content Moderation Portal",
+      "Dark/Light Mode Toggle",
+      "Mobile Gesture Controls",
+      "Study Session Tracking",
+      "Flashcard Review System",
+      "Related Content Suggestions"
+    ],
+    "enhanced": [
+      "Basic AI Chat Interface for learning assistance",
+      "Form validation with real-time feedback",
+      "AI-powered content suggestions and explanations",
+      "Smart tag generation and content improvement",
+      "Context-aware AI responses based on user notes"
+    ]
+  },
+  "wireframes": {
+    "authentication": {
+      "login_screen": {
+        "description": "Clean, centered login form with email and password fields. NO signup option - admin creates all accounts.",
+        "components": [
+          "Logo/Brand header",
+          "Email input field",
+          "Password input field with show/hide toggle",
+          "Login button (primary CTA)",
+          "Forgot password link",
+          "Footer with support contact"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────┐\n│              AI LEARN               │\n│                                     │\n│  ┌─────────────────────────────────┐ │\n│  │ Email: ___________________     │ │\n│  │                                │ │\n│  │ Password: _______________  👁   │ │\n│  │                                │ │\n│  │    [ LOGIN ]                   │ │\n│  │                                │ │\n│  │       Forgot password?         │ │\n│  └─────────────────────────────────┘ │\n│                                     │\n│         Support: help@ailearn      │\n└─────────────────────────────────────┘",
+        "responsive_notes": "Mobile: Stack vertically, full-width inputs. Desktop: Centered card with max-width.",
+        "accessibility": "Form labels, focus management, keyboard navigation"
+      },
+      "ai_chat_interface": {
+        "description": "Advanced AI chat interface with context integration, note references, and learning-focused interactions",
+        "components": [
+          "Chat message history with user/AI message bubbles",
+          "Text input field with character limit and validation",
+          "Send button with disabled/loading states",
+          "Quick action buttons for common learning prompts",
+          "Context attachment for specific notes or content",
+          "AI response with note insights and learning suggestions",
+          "Chat settings and clear history with confirmation",
+          "Character counter and input validation"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────┐\n│  🤖 AI Learning Assistant    [⚙️][🗑️]│\n│                                     │\n│  ┌─────────────────────────────────┐ │\n│  │ User: How do I learn React?     │ │\n│  │                                 │ │\n│  │      AI: Based on your 3 React  │ │\n│  │      notes, you should focus on │ │\n│  │      hooks and state next...    │ │\n│  │      💡 Study suggestion ready  │ │\n│  │                                 │ │\n│  │ User: Explain this: [context]   │ │\n│  │                                 │ │\n│  │      AI: This concept relates   │ │\n│  │      to your 'State Mgmt' note  │ │\n│  └─────────────────────────────────┘ │\n│                                     │\n│  [Summarize] [Explain] [Quiz Me]    │\n│                                     │\n│  ┌─────────────────────────────────┐ │\n│  │ Ask me anything... (247/1000)📎 │ │\n│  │                    [Send - ⏳] │ │\n│  └─────────────────────────────────┘ │\n└─────────────────────────────────────┘"
+      },
+      "forgot_password": {
+        "description": "Self-service password reset form with email input.",
+        "components": [
+          "Back to login button",
+          "Reset password heading",
+          "Email input field",
+          "Send reset link button",
+          "Instructions text"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────┐\n│  ← Back to Login                   │\n│                                     │\n│         Reset Password              │\n│                                     │\n│  Enter your email to receive        │\n│  a password reset link              │\n│                                     │\n│  ┌─────────────────────────────────┐ │\n│  │ Email: ___________________     │ │\n│  │                                │ │\n│  │    [ SEND RESET LINK ]         │ │\n│  └─────────────────────────────────┘ │\n└─────────────────────────────────────┘"
+      }
+    },
+    "user_dashboard": {
+      "main_dashboard": {
+        "description": "Simplified overview dashboard showing basic stats and recent notes.",
+        "components": [
+          "Header with user menu",
+          "Welcome message",
+          "Simple stats cards (total notes, recent activity)",
+          "Recent notes list (last 5)",
+          "Quick action buttons (Create Note, View All Notes)"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ AI Learn                                     👤 Profile    │\n├─────────────────────────────────────────────────────────────┤\n│ Welcome back, John!                                         │\n│                                                             │\n│ ┌─────────────────┐ ┌─────────────────┐                   │\n│ │       42        │ │        5        │                   │\n│ │   Total Notes   │ │ Recent Activity │                   │\n│ └─────────────────┘ └─────────────────┘                   │\n│                                                             │\n│ Recent Notes                        Quick Actions          │\n│ ┌─────────────────────────────────┐ ┌─────────────────────┐ │\n│ │ 📝 React State Management      │ │                     │ │\n│ │ 📝 Database Design Patterns    │ │ [ + Create Note ]   │ │\n│ │ 📝 Algorithm Complexity        │ │                     │ │\n│ └─────────────────────────────────┘ │ [ 📚 View All ]     │ │\n│                                     └─────────────────────┘ │\n└─────────────────────────────────────────────────────────────┘"
+      }
+    },
+    "notes_management": {
+      "notes_list": {
+        "description": "Grid/list view of notes with basic search and category filtering.",
+        "components": [
+          "Search bar with keyword search",
+          "Category dropdown filter",
+          "View toggle (grid/list)",
+          "Note cards with title, preview, category, and tags",
+          "Pagination",
+          "New note button"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ Notes                                          ⊞ ≡  + New   │\n│ ┌─────────────────────────────────────────────────────────┐ │\n│ │ 🔍 Search notes...           [All Categories ▼]        │ │\n│ └─────────────────────────────────────────────────────────┘ │\n│                                                             │\n│ ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐ │\n│ │ React Hooks     │ │ AWS Services    │ │ Data Structures │ │\n│ │ useState, use.. │ │ EC2, S3, Lamb.. │ │ Arrays, linked..│ │\n│ │ [Frontend] #rct │ │ [Backend] #aws  │ │ [CS] #algorithm │ │\n│ └─────────────────┘ └─────────────────┘ └─────────────────┘ │\n│                                                             │\n│ ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐ │\n│ │ Database Design │ │ Python Basics   │ │ API Design      │ │\n│ │ Normalization.. │ │ Variables, fun..│ │ RESTful APIs,.. │ │\n│ │ [Database] #sql │ │ [Programming]   │ │ [Backend] #api  │ │\n│ └─────────────────┘ └─────────────────┘ └─────────────────┘ │\n│                                                             │\n│                    1 2 3 4 5 ... 12 Next                  │\n└─────────────────────────────────────────────────────────────┘"
+      },
+      "note_editor": {
+        "description": "Rich text editor with basic formatting and category/tag selection.",
+        "components": [
+          "Note title input",
+          "Category selector",
+          "Tags input field",
+          "Basic rich text toolbar (bold, italic, underline, lists, links)",
+          "Text area with markdown support",
+          "Auto-save indicator",
+          "Save button"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ Note Title: ________________________  💾 Auto-saved 2m      │\n├─────────────────────────────────────────────────────────────┤\n│ Category: [Frontend ▼]    Tags: react, hooks, state +      │\n│                                                             │\n│ B I U • 1. 🔗 | [Paragraph ▼]                  [ Save ]   │\n├─────────────────────────────────────────────────────────────┤\n│ # Note Title                                                │\n│                                                             │\n│ Start writing your note content here...                     │\n│                                                             │\n│ ## Subheading                                               │\n│                                                             │\n│ - Bullet point 1                                            │\n│ - Bullet point 2                                            │\n│                                                             │\n│ ```code                                                     │\n│ const example = 'code block';                               │\n│ ```                                                         │\n│                                                             │\n└─────────────────────────────────────────────────────────────┘"
+      },
+      "note_details": {
+        "description": "Full note view with AI-enhanced actions, content analysis, and interaction options.",
+        "components": [
+          "Note title and metadata with creation/update timestamps",
+          "Note content with rich formatting and text selection",
+          "AI 'Ask about this note' quick action button",
+          "Text selection context menu for AI explanations",
+          "Category and tags display with smart suggestions",
+          "Edit and Delete buttons with confirmation dialogs"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ ← Notes  React State Management    Edit | Delete    ✕       │\n├─────────────────────────────────────────────────────────────┤\n│ Frontend • Created 2 days ago                               │\n│                                                             │\n│ ┌─────────────────────────────────────────────────────────┐ │\n│ │ # React State Management                                │ │\n│ │                                                         │ │\n│ │ React provides several ways to manage state...         │ │\n│ │                                                         │ │\n│ │ ## useState Hook                                       │ │\n│ │ The most basic state hook for simple state values...   │ │\n│ │                                                         │ │\n│ │ ```javascript                                           │ │\n│ │ const [count, setCount] = useState(0);                  │ │\n│ │ ```                                                     │ │\n│ │                                                         │ │\n│ │ ## useReducer Hook                                     │ │\n│ │ Better for complex state objects...                     │ │\n│ └─────────────────────────────────────────────────────────┘ │\n│                                                             │\n│ Tags: [Frontend] #react #hooks #state                      │\n└─────────────────────────────────────────────────────────────┘"
+      }
+    },
+    "admin_portal": {
+      "user_management": {
+        "description": "Admin interface for creating and managing user accounts.",
+        "components": [
+          "Create user button",
+          "User statistics (Active, Inactive, Pending)",
+          "User table with name, email, role, status, created date",
+          "User actions menu",
+          "Export functionality"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ User Management                           [ + Create User ] │\n├─────────────────────────────────────────────────────────────┤\n│ Active: 45  Inactive: 3  Pending: 2           📊 Export    │\n│                                                             │\n│ ┌─────────────────────────────────────────────────────────┐ │\n│ │ Name           Email            Role    Status   Created │ │\n│ ├─────────────────────────────────────────────────────────┤ │\n│ │ John Doe       john@email.com   User    🟢 Active  Mar15│ │\n│ │ Sarah Smith    sarah@email.com  User    🟢 Active  Mar18│ │\n│ │ Mike Johnson   mike@email.com   Admin   🟢 Active  Mar10│ │\n│ │ Lisa Brown     lisa@email.com   User    🟡 Pending Today│ │\n│ │ Tom Wilson     tom@email.com    User    🔴 Disabled Feb28│ │\n│ └─────────────────────────────────────────────────────────┘ │\n└─────────────────────────────────────────────────────────────┘"
+      },
+      "admin_dashboard": {
+        "description": "System overview with basic usage metrics and user management.",
+        "components": [
+          "System health indicator",
+          "Basic usage statistics (Active Users, Total Notes, New Today, Uptime)",
+          "User management section",
+          "Alert notifications"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ Admin Dashboard                    🚨 2 Alerts  ⚙️ Settings │\n├─────────────────────────────────────────────────────────────┤\n│ System Health: 🟢 All Systems Operational                   │\n│                                                             │\n│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────┐ │\n│ │     50      │ │    2,847    │ │     18      │ │   94%   │ │\n│ │ Active Users│ │Total Notes  │ │ New Today   │ │ Uptime  │ │\n│ │ +5 today    │ │ +127 today  │ │             │ │ 30 days │ │\n│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────┘ │\n│                                                             │\n│ User Management                           [ + Create User ] │\n│ ┌─────────────────────────────────────────────────────────┐ │\n│ │ Recent user activity and management table...            │ │\n│ └─────────────────────────────────────────────────────────┘ │\n└─────────────────────────────────────────────────────────────┘"
+      },
+      "create_user": {
+        "description": "Modal form for creating new user accounts.",
+        "components": [
+          "Full name input",
+          "Email input",
+          "Role selector (User/Admin)",
+          "Information about temporary password generation",
+          "Create and Cancel buttons"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────┐\n│ Create New User               ✕     │\n├─────────────────────────────────────┤\n│                                     │\n│ Full Name: ___________________      │\n│                                     │\n│ Email: ________________________     │\n│                                     │\n│ Role: [User ▼]                      │\n│                                     │\n│ ┌─────────────────────────────────┐ │\n│ │ ℹ️ A temporary password will be │ │\n│ │   generated and sent via email  │ │\n│ └─────────────────────────────────┘ │\n│                                     │\n│         [Cancel]  [Create User]     │\n└─────────────────────────────────────┘"
+      }
+    },
+    "profile_settings": {
+      "user_profile": {
+        "description": "Basic user profile management with personal info and preferences.",
+        "components": [
+          "Profile picture placeholder",
+          "Personal information form (name, email read-only, role, joined date)",
+          "Password change section",
+          "Basic preferences (items per page, default category)",
+          "Account statistics (total notes, categories, active days)"
+        ],
+        "ascii_diagram": "┌─────────────────────────────────────────────────────────────┐\n│ Profile & Settings                               [ Save ]    │\n├─────────────────────────────────────────────────────────────┤\n│                                                             │\n│ ┌─────────────┐ Personal Information                        │\n│ │   👤        │ ┌─────────────────────────────────────────┐ │\n│ │  Profile    │ │ Name: John Doe                          │ │\n│ │   Photo     │ │ Email: john@email.com (read-only)       │ │\n│ │             │ │ Role: User                              │ │\n│ │ [Change]    │ │ Joined: March 2024                      │ │\n│ └─────────────┘ └─────────────────────────────────────────┘ │\n│                                                             │\n│ Change Password                                             │\n│ ┌─────────────────────────────────────────────────────────┐ │\n│ │ Current: _________  New: _________  Confirm: __________ │ │\n│ └─────────────────────────────────────────────────────────┘ │\n│                                                             │\n│ Preferences                                                 │\n│ ┌─────────────────────────────────────────────────────────┐ │\n│ │ Items per page: [20 ▼]    Default Category: [None ▼]   │ │\n│ └─────────────────────────────────────────────────────────┘ │\n│                                                             │\n│ Account Statistics                                          │\n│ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────┐ │\n│ │     42      │ │      6      │ │     28      │ │    3    │ │\n│ │ Total Notes │ │ Categories  │ │ Active Days │ │ Months  │ │\n│ └─────────────┘ └─────────────┘ └─────────────┘ └─────────┘ │\n└─────────────────────────────────────────────────────────────┘"
+      }
+    }
+  },
+  "user_flows": {
+    "admin_create_user": [
+      "Admin logs into admin portal",
+      "Navigate to User Management section",
+      "Click 'Create User' button",
+      "Fill user details form (name, email, role)",
+      "System generates temporary password",
+      "Send credentials to user via email",
+      "User appears in user list with 'Pending' status"
+    ],
+    "new_user_first_login": [
+      "User receives credentials email",
+      "Navigate to login page",
+      "Enter temporary credentials",
+      "Redirected to dashboard (no forced password change for MVP)",
+      "Can optionally change password in Profile settings"
+    ],
+    "regular_user_note_flow": [
+      "Login to dashboard with validation",
+      "View recent notes or click 'Create Note'",
+      "Enter note title with character count feedback",
+      "Select required category from dropdown",
+      "Add optional tags with format validation",
+      "Write content using AI-enhanced rich text editor",
+      "Use AI tools: Ask AI, Summarize, Suggest Tags",
+      "Select text for AI explanations or improvements",
+      "Real-time validation enables Save button",
+      "Auto-save indicators show saving progress",
+      "Note appears in notes list and dashboard"
+    ],
+    "note_management": [
+      "Navigate to Notes section",
+      "Use search or category filter to find notes",
+      "Click note to view full content with AI integration",
+      "Use 'Ask about this note' for AI assistance",
+      "Select text for AI explanations via context menu",
+      "Edit with comprehensive validation and AI tools",
+      "Delete with confirmation dialog",
+      "Changes auto-saved with visual feedback during editing"
+    ],
+    "ai_learning_interaction": [
+      "User opens AI chat interface from dashboard or note editor",
+      "Types learning question or uses quick prompt buttons",
+      "Optional: Attach specific note context via 📎 button",
+      "AI analyzes question and user's note collection",
+      "AI provides contextual response with note references",
+      "User selects text in note for 'Explain This' feature",
+      "AI chat opens with selected text as context",
+      "User asks follow-up questions in continuous conversation",
+      "AI suggests study materials and next learning steps",
+      "Chat history preserved with clear option available",
+      "AI settings accessible for personalization"
+    ]
+  },
+  "simplified_navigation": {
+    "user_navigation": [
+      "Dashboard - Overview and quick actions",
+      "AI Chat - Learning assistance with context integration",
+      "Notes - Browse, create, edit notes with AI tools",
+      "Profile - Personal settings, AI preferences, and account info"
+    ],
+    "admin_navigation": [
+      "Dashboard - System overview with user activity",
+      "AI Chat - Same AI assistance as users",
+      "Notes - Same as user access with AI features",
+      "Admin - User management with validation and system stats",
+      "Profile - Personal settings and AI preferences"
+    ]
+  },
+  "responsive_breakpoints": {
+    "mobile": "320px - 768px",
+    "tablet": "769px - 1024px",
+    "desktop": "1025px+",
+    "mobile_specific": [
+      "Collapsible navigation menu",
+      "Stacked component layouts",
+      "Touch-friendly button sizes",
+      "Full-width forms"
+    ],
+    "tablet_specific": [
+      "Sidebar navigation",
+      "Two-column layouts where appropriate",
+      "Hover states for interactive elements"
+    ],
+    "desktop_specific": [
+      "Multi-panel layouts",
+      "Keyboard shortcuts",
+      "Right-click context menus for advanced actions"
+    ]
+  },
+  "accessibility_guidelines": {
+    "wcag_compliance": "WCAG 2.1 AA",
+    "key_features": [
+      "Keyboard navigation throughout",
+      "Screen reader compatibility",
+      "High contrast color schemes available",
+      "Focus indicators on all interactive elements",
+      "Alt text for all images and icons",
+      "Semantic HTML structure",
+      "ARIA labels where needed",
+      "Skip navigation links",
+      "Consistent navigation patterns"
+    ]
+  },
+  "component_library": {
+    "buttons": {
+      "primary": "bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700",
+      "secondary": "bg-gray-200 text-gray-800 px-4 py-2 rounded-md hover:bg-gray-300",
+      "danger": "bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700"
+    },
+    "cards": {
+      "note_card": "bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition",
+      "stat_card": "bg-white rounded-lg shadow-sm border p-6 text-center",
+      "info_card": "bg-white rounded-lg shadow-sm border p-6"
+    },
+    "inputs": {
+      "text": "border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500",
+      "search": "border border-gray-300 rounded-md px-4 py-2 pl-10 bg-white"
+    },
+    "navigation": {
+      "header": "bg-white shadow-sm border-b px-6 py-4",
+      "mobile_nav": "bg-white fixed bottom-0 w-full border-t"
+    }
+  },
+  "validation_requirements": {
+    "login_form_validation": [
+      "Email format validation with regex check",
+      "Password minimum length (8+ characters)",
+      "Real-time validation on input change",
+      "Green checkmarks for valid fields",
+      "Red error messages for invalid fields",
+      "Login button disabled until both fields valid",
+      "Loading spinner during authentication",
+      "Detailed error messages for failed login",
+      "Retry functionality with error clearing"
+    ],
+    "note_editor_validation": [
+      "Title required (2-200 characters) with counter",
+      "Category selection required from dropdown",
+      "Content minimum length (10+ characters)",
+      "Tag format validation (alphanumeric + spaces)",
+      "Maximum 10 tags, 20 characters each",
+      "Character counters for title (x/200) and content (x/50k)",
+      "Save button disabled until all required fields valid",
+      "Auto-save indicators with success/error states"
+    ],
+    "user_creation_validation": [
+      "Full name length validation (2-50 characters)",
+      "Email format validation with uniqueness check",
+      "Role selection required (User/Admin)",
+      "Real-time validation feedback with colors",
+      "Async email availability checking with spinner",
+      "Create button disabled until all fields valid",
+      "Loading states during user creation process",
+      "Success confirmation with next steps info",
+      "Detailed error messages for failed creation"
+    ],
+    "password_change_validation": [
+      "Current password required field",
+      "New password strength requirements (8+ chars, mixed case, numbers, symbols)",
+      "Real-time strength meter with visual progress bar",
+      "Password confirmation matching validation",
+      "Visual feedback for password match/mismatch",
+      "Submit disabled until all requirements met"
+    ],
+    "error_handling": [
+      "Network connectivity error messages with retry options",
+      "Server error (500) responses with user-friendly explanations",
+      "Validation error highlighting with red borders",
+      "Detailed error descriptions with suggested fixes",
+      "Retry buttons for failed operations with loading states",
+      "Login credential errors with specific guidance",
+      "File size/format errors for any uploads",
+      "Session timeout warnings with re-authentication prompts",
+      "AI service unavailable fallback messaging"
+    ],
+    "loading_states": [
+      "Button loading spinners for all async operations",
+      "Form submission loading indicators with disabled states",
+      "Content loading skeleton screens for data fetching",
+      "Progress bars for longer operations (file processing)",
+      "AI response generation indicators with typing animation",
+      "Auto-save spinners with 'Saving...' text",
+      "Email uniqueness checking with async validation spinner",
+      "Page transition loading states",
+      "Search results loading with placeholder content"
+    ],
+    "success_feedback": [
+      "Green checkmarks for completed actions and valid form fields",
+      "Toast notifications for auto-saves and manual saves",
+      "Success message modals for user creation and important operations",
+      "Progress confirmations with next steps information",
+      "Login success message with redirect countdown",
+      "Password change success with security confirmation",
+      "Note save success with timestamp display",
+      "AI suggestion applied confirmations",
+      "Profile update success indicators"
+    ]
+  },
+  "ai_integration_points": {
+    "note_editor_ai": [
+      "Ask AI button in toolbar - switches to chat with note context",
+      "Text selection context menu for 'Explain This' and 'Improve Text'",
+      "AI summary generation with loading states and apply options",
+      "Smart tag suggestions based on title and content analysis",
+      "Concept explanation tool identifying key terms in notes",
+      "Content improvement recommendations in suggestion panel",
+      "Auto-suggestions while typing (configurable in settings)"
+    ],
+    "chat_interface_ai": [
+      "Context-aware responses analyzing user's complete note collection",
+      "Quick prompt buttons: Summarize Notes, Explain Concept, Quiz Me, Study Guidance",
+      "Note attachment system for providing specific context to AI",
+      "Learning recommendations based on note topics and gaps",
+      "Study session guidance with personalized suggestions",
+      "Chat history preservation with clear confirmation",
+      "Real-time character counting and input validation",
+      "AI response streaming with typing indicators"
+    ],
+    "profile_ai_settings": [
+      "Master AI feature toggle (enable/disable all AI functionality)",
+      "AI model selection with descriptions (GPT-4o Mini for speed/cost, GPT-4o for advanced)",
+      "Response style preferences (concise/detailed/educational)",
+      "Auto-suggestion toggle for real-time writing assistance",
+      "Context-aware responses toggle using personal notes",
+      "Smart tag generation toggle for automatic tagging",
+      "Privacy settings for AI data usage and retention",
+      "AI interaction history preservation settings"
+    ]
+  },
+  "technical_specifications": {
+    "authentication": "Admin creates accounts, JWT tokens, password reset via email, comprehensive validation",
+    "database": "PostgreSQL with schema - users, notes, categories, chat_history, ai_settings",
+    "search": "Basic SQL text search with keyword highlighting (no vector search in MVP)",
+    "ai_integration": "OpenAI GPT-4o-mini API with rate limiting and error handling",
+    "validation": "Client-side real-time validation with server-side verification",
+    "file_handling": "No file uploads in MVP (text-only content)",
+    "api_design": "RESTful API with comprehensive error responses and validation",
+    "deployment": "Containerized deployment with environment-based configuration",
+    "monitoring": "Basic error tracking and AI usage monitoring"
+  },
+  "mvp_limitations": {
+    "excluded_advanced_features": [
+      "No advanced AI features like vector search or semantic analysis",
+      "No comprehensive analytics dashboard or progress tracking",
+      "No spaced repetition system or automated review scheduling",
+      "No file attachments, images, or rich media support",
+      "No collaborative features or shared workspaces",
+      "No mobile app (responsive web interface only)",
+      "No integrations with external learning platforms",
+      "No advanced search beyond basic keyword matching",
+      "No automated content generation beyond suggestions"
+    ],
+    "future_considerations": [
+      "Enhanced AI features: vector search, semantic analysis, automated quizzing",
+      "Comprehensive analytics dashboard with learning insights",
+      "Native mobile app development for iOS/Android",
+      "Advanced search with AI-powered content discovery",
+      "Collaboration features: shared notes, team workspaces",
+      "External integrations: LMS platforms, reference managers",
+      "Automated content generation and curriculum suggestions",
+      "Advanced personalization based on learning patterns"
+    ]
+  }
+}

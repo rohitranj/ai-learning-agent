@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Learning Agent - Enhanced Wireframes with AI & Validations</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#2563eb',
+                        'brand-green': '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .simple-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .validation-error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+        .validation-success {
+            border-color: #10b981;
+            background-color: #f0fdf4;
+        }
+        .chat-message {
+            max-width: 80%;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+        }
+        .chat-user {
+            background-color: #2563eb;
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 0.25rem;
+        }
+        .chat-ai {
+            background-color: #f3f4f6;
+            color: #374151;
+            margin-right: auto;
+            border-bottom-left-radius: 0.25rem;
+        }
+        .spinner {
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #2563eb;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm border-b px-6 py-4 fixed top-0 w-full z-50">
+        <div class="flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <h1 class="text-xl font-bold text-brand-blue">AI Learning Agent</h1>
+                <div class="hidden md:block text-sm text-gray-500">MVP Wireframes</div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="px-3 py-1 bg-gray-100 rounded text-sm" onclick="showScreen('login')">Login</button>
+                <button class="px-3 py-1 bg-gray-100 rounded text-sm" onclick="showScreen('dashboard')">Dashboard</button>
+                <button class="px-3 py-1 bg-gray-100 rounded text-sm" onclick="showScreen('ai-chat')">🤖 AI Chat</button>
+                <button class="px-3 py-1 bg-gray-100 rounded text-sm" onclick="showScreen('notes')">Notes</button>
+                <button class="px-3 py-1 bg-gray-100 rounded text-sm" onclick="showScreen('profile')">Profile</button>
+                <button class="px-3 py-1 bg-gray-100 rounded text-sm" onclick="showScreen('admin')">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Screen -->
+    <div id="login" class="screen pt-20">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold text-brand-blue mb-2">AI LEARN</h2>
+                    <p class="text-gray-600">Sign in to your learning dashboard</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm border">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email address <span class="text-red-500">*</span></label>
+                            <input id="email" name="email" type="email" required 
+                                   class="w-full px-3 py-3 border border-gray-300 rounded-md placeholder-gray-500 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue" 
+                                   placeholder="Enter your email"
+                                   oninput="validateEmail(this)">
+                            <div id="email-feedback" class="text-sm mt-1 hidden">
+                                <span class="text-green-600">✓ Valid email format</span>
+                            </div>
+                            <div id="email-error" class="text-sm text-red-600 mt-1 hidden">
+                                Please enter a valid email address
+                            </div>
+                        </div>
+                        <div>
+                            <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password <span class="text-red-500">*</span></label>
+                            <div class="relative">
+                                <input id="password" name="password" type="password" required 
+                                       class="w-full px-3 py-3 border border-gray-300 rounded-md placeholder-gray-500 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue" 
+                                       placeholder="Enter your password"
+                                       oninput="validatePassword(this)">
+                                <button type="button" class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-400" onclick="togglePassword()">
+                                    👁
+                                </button>
+                            </div>
+                            <div id="password-feedback" class="text-sm mt-1 hidden">
+                                <span class="text-green-600">✓ Password meets requirements (8+ characters)</span>
+                            </div>
+                            <div id="password-error" class="text-sm text-red-600 mt-1 hidden">
+                                Password must be at least 8 characters long
+                            </div>
+                        </div>
+                        <div>
+                            <button type="button" onclick="attemptLogin()" id="login-btn"
+                                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-white bg-gray-400 cursor-not-allowed font-medium" disabled>
+                                <span id="login-text">LOGIN</span>
+                                <div id="login-spinner" class="spinner ml-2 hidden"></div>
+                            </button>
+                        </div>
+                        <div id="login-error" class="bg-red-50 border border-red-200 rounded-md p-3 hidden">
+                            <div class="text-red-800 text-sm">
+                                ❌ Invalid credentials. Please check your email and password and try again.
+                            </div>
+                            <button onclick="clearLoginError()" class="mt-2 text-red-600 hover:text-red-800 text-sm font-medium">
+                                [Retry]
+                            </button>
+                        </div>
+                        <div id="login-success" class="bg-green-50 border border-green-200 rounded-md p-3 hidden">
+                            <div class="text-green-800 text-sm">
+                                ✓ Login successful! Redirecting...
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <a href="#" onclick="showScreen('forgot-password')" class="text-brand-blue hover:text-blue-700">
+                                Forgot password?
+                            </a>
+                        </div>
+                    </form>
+                </div>
+                <div class="text-center text-sm text-gray-500">
+                    Support: help@ailearn.com
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Screen -->
+    <div id="forgot-password" class="screen pt-20 hidden">
+        <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="text-center">
+                    <button onclick="showScreen('login')" class="text-brand-blue hover:text-blue-700 mb-4">← Back to Login</button>
+                    <h2 class="text-3xl font-bold text-brand-blue mb-2">Reset Password</h2>
+                    <p class="text-gray-600">Enter your email to receive reset instructions</p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-sm border">
+                    <form class="space-y-6">
+                        <div>
+                            <label for="reset-email" class="sr-only">Email address</label>
+                            <input id="reset-email" name="email" type="email" required 
+                                   class="w-full px-3 py-3 border border-gray-300 rounded-md placeholder-gray-500 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue" 
+                                   placeholder="Email address">
+                        </div>
+                        <div>
+                            <button type="button" onclick="showScreen('login')" 
+                                    class="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-white bg-brand-blue hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-blue font-medium">
+                                SEND RESET LINK
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Screen -->
+    <div id="ai-chat" class="screen pt-20 hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 h-screen flex flex-col">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h1 class="text-2xl font-bold">🤖 AI Learning Assistant</h1>
+                    <p class="text-gray-600">Ask questions about your notes, get learning help, or discuss any topic</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="clearChatHistory()" class="text-gray-400 hover:text-gray-600" title="Clear Chat">🗑️</button>
+                    <button onclick="showAiSettings()" class="text-gray-400 hover:text-gray-600" title="AI Settings">⚙️</button>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="flex-1 bg-white rounded-lg shadow-sm border overflow-hidden flex flex-col">
+                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto max-h-96">
+                    <!-- Welcome Message -->
+                    <div class="chat-message chat-ai">
+                        <div class="font-medium mb-1">AI Assistant</div>
+                        <div>Hello! I'm your AI learning assistant. I can help you with:</div>
+                        <ul class="list-disc list-inside mt-2 text-sm">
+                            <li>Questions about your notes and learning materials</li>
+                            <li>Explaining concepts and topics</li>
+                            <li>Study guidance and learning strategies</li>
+                            <li>Summarizing your notes or generating insights</li>
+                        </ul>
+                        <div class="text-sm text-gray-500 mt-2">What would you like to learn about today?</div>
+                    </div>
+                    
+                    <!-- Example Chat Messages -->
+                    <div class="chat-message chat-user">
+                        <div class="font-medium mb-1">You</div>
+                        <div>How do I learn React effectively?</div>
+                    </div>
+                    
+                    <div class="chat-message chat-ai">
+                        <div class="font-medium mb-1">AI Assistant</div>
+                        <div>Here's a structured approach to learning React effectively:</div>
+                        <div class="mt-2">
+                            <strong>1. Foundation:</strong> Start with JavaScript ES6+ concepts<br>
+                            <strong>2. React Basics:</strong> Components, JSX, props, state<br>
+                            <strong>3. Hooks:</strong> useState, useEffect, custom hooks<br>
+                            <strong>4. Practice:</strong> Build small projects progressively
+                        </div>
+                        <div class="mt-2 p-2 bg-blue-50 rounded text-sm">
+                            💡 <strong>Tip:</strong> I notice you have 3 React-related notes. Would you like me to summarize them or suggest what to study next based on your current knowledge?
+                        </div>
+                    </div>
+                    
+                    <div class="chat-message chat-user">
+                        <div class="font-medium mb-1">You</div>
+                        <div>What's in my notes about React?</div>
+                    </div>
+                    
+                    <div class="chat-message chat-ai">
+                        <div class="font-medium mb-1">AI Assistant</div>
+                        <div>Based on your 15 notes, I found these React-related topics:</div>
+                        <div class="mt-2">
+                            • <strong>React State Management</strong> - covers useState, useReducer, Context API<br>
+                            • <strong>React Hooks</strong> - custom hooks and best practices<br>
+                            • <strong>Component Patterns</strong> - HOCs, render props, composition
+                        </div>
+                        <div class="mt-2 p-2 bg-green-50 rounded text-sm">
+                            🎯 <strong>Next steps:</strong> Consider adding notes on React Router, testing with Jest, or performance optimization techniques.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Input -->
+                <div class="border-t p-4">
+                    <div class="flex items-end space-x-2">
+                        <div class="flex-1">
+                            <textarea 
+                                id="chat-input" 
+                                placeholder="Type your question or ask about your notes..." 
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md resize-none focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
+                                rows="2"
+                                maxlength="1000"
+                                oninput="updateChatInput(this)"></textarea>
+                            <div class="text-xs text-gray-500 mt-1">
+                                <span id="chat-char-count">0/1000</span>
+                                <span class="ml-2">Press Ctrl+Enter to send</span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-2">
+                            <button onclick="attachContext()" class="p-2 text-gray-400 hover:text-gray-600 border border-gray-300 rounded" title="Attach Note Context">
+                                📎
+                            </button>
+                            <button onclick="sendChatMessage()" id="send-chat-btn" class="bg-brand-blue text-white px-4 py-2 rounded-md hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed" disabled>
+                                <span id="send-text">Send</span>
+                                <div id="send-spinner" class="spinner hidden"></div>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        <button onclick="insertQuickPrompt('Summarize my recent notes')" class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded hover:bg-gray-200">
+                            Summarize Notes
+                        </button>
+                        <button onclick="insertQuickPrompt('Explain this concept: ')" class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded hover:bg-gray-200">
+                            Explain Concept
+                        </button>
+                        <button onclick="insertQuickPrompt('Quiz me on: ')" class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded hover:bg-gray-200">
+                            Quiz Me
+                        </button>
+                        <button onclick="insertQuickPrompt('What should I study next?')" class="text-xs px-2 py-1 bg-gray-100 text-gray-600 rounded hover:bg-gray-200">
+                            Study Guidance
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Screen -->
+    <div id="dashboard" class="screen pt-20 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-2xl font-bold">Welcome back, John!</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showScreen('profile')" class="p-2 text-gray-400 hover:text-gray-600">👤</button>
+                </div>
+            </div>
+
+            <!-- Simple Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="text-3xl font-bold text-brand-blue mb-1">42</div>
+                    <div class="text-gray-600">Total Notes</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="text-3xl font-bold text-brand-green mb-1">5</div>
+                    <div class="text-gray-600">Recent Activity</div>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Recent Notes -->
+                <div class="lg:col-span-2">
+                    <h2 class="text-xl font-semibold mb-4">Recent Notes</h2>
+                    <div class="bg-white rounded-lg shadow-sm border">
+                        <div class="p-4 border-b hover:bg-gray-50 cursor-pointer" onclick="showScreen('notes')">
+                            <div class="flex items-center">
+                                <span class="mr-3">📝</span>
+                                <div>
+                                    <div class="font-medium">React State Management</div>
+                                    <div class="text-sm text-gray-500">Updated 2h ago</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 border-b hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <span class="mr-3">📝</span>
+                                <div>
+                                    <div class="font-medium">Database Design Patterns</div>
+                                    <div class="text-sm text-gray-500">Updated 1d ago</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 hover:bg-gray-50 cursor-pointer">
+                            <div class="flex items-center">
+                                <span class="mr-3">📝</span>
+                                <div>
+                                    <div class="font-medium">Algorithm Complexity</div>
+                                    <div class="text-sm text-gray-500">Updated 2d ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div>
+                    <h2 class="text-xl font-semibold mb-4">Quick Actions</h2>
+                    <div class="space-y-4">
+                        <button onclick="showNoteEditor()" class="w-full bg-white border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-brand-blue hover:bg-blue-50 transition">
+                            <div class="text-2xl mb-2">+</div>
+                            <div class="font-medium">Create Note</div>
+                        </button>
+                        <button onclick="showScreen('notes')" class="w-full bg-brand-blue text-white rounded-lg p-6 text-center hover:bg-blue-700 transition">
+                            <div class="text-2xl mb-2">📚</div>
+                            <div class="font-medium">View All Notes</div>
+                        </button>
+                        <button onclick="showScreen('ai-chat')" class="w-full bg-green-600 text-white rounded-lg p-6 text-center hover:bg-green-700 transition">
+                            <div class="text-2xl mb-2">🤖</div>
+                            <div class="font-medium">AI Assistant</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Screen -->
+    <div id="notes" class="screen pt-20 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold">Notes</h1>
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-400 hover:text-gray-600" title="Grid View">⊞</button>
+                    <button class="p-2 text-gray-600" title="List View">≡</button>
+                    <button onclick="showNoteEditor()" class="bg-brand-blue text-white px-4 py-2 rounded-md hover:bg-blue-700">+ New</button>
+                </div>
+            </div>
+
+            <!-- Simple Search -->
+            <div class="bg-white rounded-lg shadow-sm border p-4 mb-6">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <div class="flex-1 relative">
+                        <span class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">🔍</span>
+                        <input type="text" placeholder="Search notes..." 
+                               class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                    </div>
+                    <select class="px-4 py-2 border border-gray-300 rounded-md">
+                        <option>All Categories</option>
+                        <option>Frontend</option>
+                        <option>Backend</option>
+                        <option>Database</option>
+                        <option>Programming</option>
+                        <option>Computer Science</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Notes Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition cursor-pointer" onclick="showNoteDetail()">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="font-semibold">React Hooks</h3>
+                        <span class="text-xs text-gray-500">2h ago</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3">
+                        useState, useEffect, and custom hooks for state management...
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Frontend</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">#react</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="font-semibold">AWS Services</h3>
+                        <span class="text-xs text-gray-500">1d ago</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3">
+                        EC2, S3, Lambda, and other core AWS services overview...
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Backend</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">#aws</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="font-semibold">Data Structures</h3>
+                        <span class="text-xs text-gray-500">3d ago</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3">
+                        Arrays, linked lists, trees, and graph algorithms...
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded">Computer Science</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">#algorithms</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="font-semibold">Database Design</h3>
+                        <span class="text-xs text-gray-500">5d ago</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3">
+                        Normalization, indexing, and query optimization techniques...
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">Database</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">#sql</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="font-semibold">Python Basics</h3>
+                        <span class="text-xs text-gray-500">1w ago</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3">
+                        Variables, functions, classes, and basic Python syntax...
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded">Programming</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">#python</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-sm border p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start justify-between mb-3">
+                        <h3 class="font-semibold">API Design</h3>
+                        <span class="text-xs text-gray-500">1w ago</span>
+                    </div>
+                    <div class="text-sm text-gray-600 mb-3">
+                        RESTful APIs, HTTP methods, and best practices...
+                    </div>
+                    <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">Backend</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded">#api</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center">
+                <div class="flex items-center space-x-2">
+                    <button class="px-3 py-2 border rounded-md hover:bg-gray-50">1</button>
+                    <button class="px-3 py-2 border rounded-md bg-brand-blue text-white">2</button>
+                    <button class="px-3 py-2 border rounded-md hover:bg-gray-50">3</button>
+                    <span class="px-3 py-2">...</span>
+                    <button class="px-3 py-2 border rounded-md hover:bg-gray-50">12</button>
+                    <button class="px-3 py-2 border rounded-md hover:bg-gray-50">Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile" class="screen pt-20 hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-2xl font-bold">Profile & Settings</h1>
+                <button class="bg-brand-blue text-white px-4 py-2 rounded-md hover:bg-blue-700">Save Changes</button>
+            </div>
+
+            <!-- Profile Information -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+                <!-- Profile Picture -->
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="w-24 h-24 bg-gray-200 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl">
+                        👤
+                    </div>
+                    <h3 class="font-semibold mb-2">John Doe</h3>
+                    <p class="text-gray-600 text-sm">john@email.com</p>
+                    <button class="mt-4 text-brand-blue hover:text-blue-700 text-sm">Change Photo</button>
+                </div>
+
+                <!-- Personal Info -->
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-sm border p-6">
+                    <h3 class="text-lg font-semibold mb-4">Personal Information</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" value="John Doe" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email (Read-only)</label>
+                            <input type="email" value="john@email.com" disabled class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                            <input type="text" value="User" disabled class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Joined</label>
+                            <input type="text" value="March 2024" disabled class="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Change -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h3 class="text-lg font-semibold mb-4">Change Password</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">New Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Settings -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h3 class="text-lg font-semibold mb-4">🤖 AI Assistant Settings</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <label class="text-sm font-medium text-gray-700">Enable AI Features</label>
+                            <div class="text-xs text-gray-500">Allow AI to help with notes and provide suggestions</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" class="sr-only peer" checked>
+                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">AI Model</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                                <option value="gpt-4o-mini" selected>GPT-4o Mini (Recommended)</option>
+                                <option value="gpt-4o">GPT-4o (Advanced)</option>
+                            </select>
+                            <div class="text-xs text-gray-500 mt-1">GPT-4o Mini provides fast, cost-effective responses</div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Response Style</label>
+                            <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                                <option value="concise" selected>Concise</option>
+                                <option value="detailed">Detailed</option>
+                                <option value="educational">Educational</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <input type="checkbox" id="auto-suggestions" class="mr-2" checked>
+                            <label for="auto-suggestions" class="text-sm text-gray-700">Show automatic content suggestions while writing</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="context-aware" class="mr-2" checked>
+                            <label for="context-aware" class="text-sm text-gray-700">Use my notes as context for AI responses</label>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="smart-tags" class="mr-2" checked>
+                            <label for="smart-tags" class="text-sm text-gray-700">AI-powered tag suggestions</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preferences -->
+            <div class="bg-white rounded-lg shadow-sm border p-6 mb-8">
+                <h3 class="text-lg font-semibold mb-4">General Preferences</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Items per page</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                            <option value="10">10</option>
+                            <option value="20" selected>20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Default Category</label>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue">
+                            <option value="">No default</option>
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                            <option value="database">Database</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Account Statistics -->
+            <div class="bg-white rounded-lg shadow-sm border p-6">
+                <h3 class="text-lg font-semibold mb-4">Account Statistics</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-brand-blue">42</div>
+                        <div class="text-sm text-gray-600">Total Notes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-brand-green">6</div>
+                        <div class="text-sm text-gray-600">Categories</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-orange-500">28</div>
+                        <div class="text-sm text-gray-600">Active Days</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-500">3</div>
+                        <div class="text-sm text-gray-600">Months</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Screen -->
+    <div id="admin" class="screen pt-20 hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 bg-red-100 text-red-800 rounded-lg">🚨 2 Alerts</button>
+                    <button class="p-2 text-gray-400 hover:text-gray-600">⚙️</button>
+                </div>
+            </div>
+
+            <!-- System Health -->
+            <div class="bg-green-50 border border-green-200 rounded-lg p-4 mb-8">
+                <div class="text-green-800 font-medium">System Health: 🟢 All Systems Operational</div>
+            </div>
+
+            <!-- Simple Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="text-3xl font-bold text-brand-blue mb-1">50</div>
+                    <div class="text-gray-600 mb-2">Active Users</div>
+                    <div class="text-sm text-green-600">+5 today</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="text-3xl font-bold text-brand-green mb-1">2,847</div>
+                    <div class="text-gray-600 mb-2">Total Notes</div>
+                    <div class="text-sm text-green-600">+127 today</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="text-3xl font-bold text-orange-500 mb-1">18</div>
+                    <div class="text-gray-600 mb-2">New Today</div>
+                </div>
+                <div class="bg-white rounded-lg shadow-sm border p-6 text-center">
+                    <div class="text-3xl font-bold text-purple-500 mb-1">94%</div>
+                    <div class="text-gray-600 mb-2">Uptime</div>
+                    <div class="text-sm text-gray-500">30 days</div>
+                </div>
+            </div>
+
+            <!-- User Management Section -->
+            <div class="bg-white rounded-lg shadow-sm border">
+                <div class="px-6 py-4 border-b">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-semibold">User Management</h3>
+                        <button onclick="showCreateUser()" class="bg-brand-blue text-white px-4 py-2 rounded-md hover:bg-blue-700">
+                            + Create User
+                        </button>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600">45</div>
+                            <div class="text-sm text-gray-500">Active</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-red-600">3</div>
+                            <div class="text-sm text-gray-500">Inactive</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-yellow-600">2</div>
+                            <div class="text-sm text-gray-500">Pending</div>
+                        </div>
+                        <div class="text-center">
+                            <button class="text-brand-blue hover:text-blue-700">📊 Export</button>
+                        </div>
+                    </div>
+                    
+                    <!-- User Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="text-left py-3 px-4">Name</th>
+                                    <th class="text-left py-3 px-4">Email</th>
+                                    <th class="text-left py-3 px-4">Role</th>
+                                    <th class="text-left py-3 px-4">Status</th>
+                                    <th class="text-left py-3 px-4">Created</th>
+                                    <th class="text-left py-3 px-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4">John Doe</td>
+                                    <td class="py-3 px-4">john@email.com</td>
+                                    <td class="py-3 px-4">User</td>
+                                    <td class="py-3 px-4">🟢 Active</td>
+                                    <td class="py-3 px-4">Mar 15, 2024</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-gray-400 hover:text-gray-600">⋯</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4">Sarah Smith</td>
+                                    <td class="py-3 px-4">sarah@email.com</td>
+                                    <td class="py-3 px-4">User</td>
+                                    <td class="py-3 px-4">🟢 Active</td>
+                                    <td class="py-3 px-4">Mar 18, 2024</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-gray-400 hover:text-gray-600">⋯</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4">Mike Johnson</td>
+                                    <td class="py-3 px-4">mike@email.com</td>
+                                    <td class="py-3 px-4">Admin</td>
+                                    <td class="py-3 px-4">🟢 Active</td>
+                                    <td class="py-3 px-4">Mar 10, 2024</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-gray-400 hover:text-gray-600">⋯</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4">Lisa Brown</td>
+                                    <td class="py-3 px-4">lisa@email.com</td>
+                                    <td class="py-3 px-4">User</td>
+                                    <td class="py-3 px-4">🟡 Pending</td>
+                                    <td class="py-3 px-4">Today</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-gray-400 hover:text-gray-600">⋯</button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="py-3 px-4">Tom Wilson</td>
+                                    <td class="py-3 px-4">tom@email.com</td>
+                                    <td class="py-3 px-4">User</td>
+                                    <td class="py-3 px-4">🔴 Disabled</td>
+                                    <td class="py-3 px-4">Feb 28, 2024</td>
+                                    <td class="py-3 px-4">
+                                        <button class="text-gray-400 hover:text-gray-600">⋯</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Detail Modal -->
+    <div id="note-detail-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg max-w-4xl w-full max-h-screen overflow-y-auto">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b">
+                <div>
+                    <h2 class="text-2xl font-bold">React State Management</h2>
+                    <div class="text-sm text-gray-500 mt-1">Frontend • Created 2 days ago</div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="showNoteEditor()" class="text-brand-blue hover:text-blue-700">Edit</button>
+                    <button class="text-red-600 hover:text-red-700">Delete</button>
+                    <button onclick="hideNoteDetail()" class="text-gray-400 hover:text-gray-600">✕</button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6">
+                <div class="prose max-w-none">
+                    <h1>React State Management</h1>
+                    
+                    <p>React provides several ways to manage state in applications, from simple component state to complex application-wide state management.</p>
+                    
+                    <h2>useState Hook</h2>
+                    <p>The most basic state hook for simple state values like strings, numbers, and booleans.</p>
+                    
+                    <pre class="bg-gray-100 p-4 rounded"><code>const [count, setCount] = useState(0);</code></pre>
+                    
+                    <h2>useReducer Hook</h2>
+                    <p>Better for complex state objects and when state updates depend on previous state.</p>
+                    
+                    <pre class="bg-gray-100 p-4 rounded"><code>const [state, dispatch] = useReducer(reducer, initialState);</code></pre>
+                    
+                    <h2>Context API</h2>
+                    <p>For sharing state across multiple components without prop drilling.</p>
+                    
+                    <h3>Key Benefits:</h3>
+                    <ul>
+                        <li>Eliminates prop drilling</li>
+                        <li>Global state management</li>
+                        <li>Component composition flexibility</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tags and Category -->
+            <div class="px-6 pb-6 border-t">
+                <div class="pt-4">
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-sm rounded">Frontend</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-sm rounded">#react</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-sm rounded">#hooks</span>
+                        <span class="px-2 py-1 bg-gray-100 text-gray-600 text-sm rounded">#state</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Editor Modal -->
+    <div id="note-editor-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg max-w-6xl w-full max-h-screen overflow-y-auto">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b">
+                <div class="flex-1">
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="Note Title" 
+                               id="note-title"
+                               class="text-2xl font-bold border-none outline-none w-full pr-16" 
+                               value="New Note"
+                               maxlength="200"
+                               oninput="validateNoteTitle(this)">
+                        <div class="absolute right-0 top-0 text-sm text-gray-500" id="title-counter">8/200</div>
+                    </div>
+                    <div id="title-feedback" class="text-sm mt-1 hidden">
+                        <span class="text-green-600">✓ Valid title</span>
+                    </div>
+                    <div id="title-error" class="text-sm text-red-600 mt-1 hidden">
+                        Title is required (2-200 characters)
+                    </div>
+                    <div class="flex items-center space-x-4 mt-2">
+                        <div class="relative">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Category <span class="text-red-500">*</span></label>
+                            <select id="note-category" class="px-3 py-1 border border-gray-300 rounded text-sm" onchange="validateNoteCategory(this)">
+                                <option value="">Select category...</option>
+                                <option>Frontend</option>
+                                <option>Backend</option>
+                                <option>Database</option>
+                                <option>Programming</option>
+                                <option>Computer Science</option>
+                            </select>
+                            <span id="category-check" class="absolute right-2 top-7 text-green-600 hidden">✓</span>
+                        </div>
+                        <div class="flex-1">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Tags</label>
+                            <input type="text" 
+                                   placeholder="e.g. react, hooks, state-management" 
+                                   id="note-tags"
+                                   class="px-3 py-1 border border-gray-300 rounded text-sm w-full" 
+                                   value=""
+                                   oninput="validateNoteTags(this)">
+                            <div class="text-xs text-gray-500 mt-1">Separate tags with commas</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 ml-4">
+                    <div id="autosave-status" class="text-sm text-gray-500">
+                        <span id="save-indicator" class="hidden">
+                            <div class="spinner mr-1"></div>Saving...
+                        </span>
+                        <span id="save-success">✓ Auto-saved just now</span>
+                    </div>
+                    <button id="save-note-btn" class="bg-gray-400 text-white px-4 py-2 rounded-md cursor-not-allowed" disabled>
+                        <span id="save-btn-text">Save Note</span>
+                        <div id="save-btn-spinner" class="spinner ml-1 hidden"></div>
+                    </button>
+                    <button onclick="hideNoteEditor()" class="text-gray-400 hover:text-gray-600">✕</button>
+                </div>
+            </div>
+
+            <!-- Toolbar -->
+            <div class="px-6 py-3 border-b bg-gray-50">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100" title="Bold"><strong>B</strong></button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100" title="Italic"><em>I</em></button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100" title="Underline"><u>U</u></button>
+                        <div class="h-4 w-px bg-gray-300"></div>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100" title="Bullet List">• List</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100" title="Numbered List">1. Numbered</button>
+                        <button class="px-3 py-1 border border-gray-300 rounded hover:bg-gray-100" title="Insert Link">🔗 Link</button>
+                        <div class="h-4 w-px bg-gray-300"></div>
+                        <select class="px-3 py-1 border border-gray-300 rounded">
+                            <option>Paragraph</option>
+                            <option>Heading 1</option>
+                            <option>Heading 2</option>
+                            <option>Heading 3</option>
+                        </select>
+                    </div>
+                    <!-- AI Tools -->
+                    <div class="flex items-center space-x-2">
+                        <button onclick="askAI()" class="bg-blue-600 text-white px-3 py-1 rounded hover:bg-blue-700 text-sm" title="Ask AI about this note">
+                            🤖 Ask AI
+                        </button>
+                        <button onclick="generateSummary()" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 text-sm" title="Generate AI summary">
+                            📝 Summarize
+                        </button>
+                        <button onclick="suggestTags()" class="bg-purple-600 text-white px-3 py-1 rounded hover:bg-purple-700 text-sm" title="AI suggest tags">
+                            🏷️ Suggest Tags
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Editor Content -->
+            <div class="p-6">
+                <div class="relative">
+                    <textarea 
+                        id="note-content"
+                        class="w-full h-96 border border-gray-300 rounded-md p-4 focus:ring-2 focus:ring-brand-blue focus:border-brand-blue" 
+                        placeholder="Start writing your note..."
+                        maxlength="50000"
+                        oninput="validateNoteContent(this)"
+                        onselect="handleTextSelection()"
+                        onmouseup="handleTextSelection()"></textarea>
+                    
+                    <!-- Character counter -->
+                    <div class="absolute bottom-2 right-2 text-sm text-gray-500 bg-white px-2 py-1 rounded">
+                        <span id="content-char-count">0/50k</span>
+                    </div>
+                    
+                    <!-- Text selection context menu -->
+                    <div id="selection-menu" class="absolute bg-white border shadow-lg rounded-md px-2 py-1 hidden z-10">
+                        <button onclick="explainSelection()" class="text-xs px-2 py-1 hover:bg-gray-100 rounded text-blue-600">
+                            🤖 Explain This
+                        </button>
+                        <button onclick="improveText()" class="text-xs px-2 py-1 hover:bg-gray-100 rounded text-green-600">
+                            ✨ Improve
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- AI Suggestions Panel -->
+                <div id="ai-suggestions" class="mt-4 bg-blue-50 border border-blue-200 rounded-md p-4 hidden">
+                    <div class="flex items-start space-x-2">
+                        <div class="text-blue-600">🤖</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-blue-800 text-sm">AI Suggestions</div>
+                            <div id="suggestion-content" class="text-sm text-blue-700 mt-1">
+                                Based on your content, you might want to add sections about: error handling, performance optimization, and testing strategies.
+                            </div>
+                            <div class="mt-2 space-x-2">
+                                <button onclick="applySuggestion()" class="text-xs bg-blue-600 text-white px-2 py-1 rounded hover:bg-blue-700">
+                                    Apply
+                                </button>
+                                <button onclick="hideSuggestions()" class="text-xs text-blue-600 hover:text-blue-800">
+                                    Dismiss
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Validation Messages -->
+                <div id="content-validation" class="mt-2 hidden">
+                    <div id="content-error" class="text-sm text-red-600 hidden">
+                        Content must be at least 10 characters long
+                    </div>
+                    <div id="content-success" class="text-sm text-green-600 hidden">
+                        ✓ Content looks good (minimum length met)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div id="create-user-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg max-w-md w-full">
+            <!-- Header -->
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 class="text-lg font-semibold">Create New User</h3>
+                <button onclick="hideCreateUser()" class="text-gray-400 hover:text-gray-600">✕</button>
+            </div>
+
+            <!-- Form -->
+            <div class="p-6">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name <span class="text-red-500">*</span></label>
+                        <input type="text" 
+                               id="create-user-name"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
+                               placeholder="Enter full name"
+                               minlength="2"
+                               maxlength="50"
+                               oninput="validateUserName(this)">
+                        <div id="name-feedback" class="text-sm mt-1 hidden">
+                            <span class="text-green-600">✓ Valid name (2-50 characters)</span>
+                        </div>
+                        <div id="name-error" class="text-sm text-red-600 mt-1 hidden">
+                            Name must be between 2 and 50 characters
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                        <input type="email" 
+                               id="create-user-email"
+                               class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
+                               placeholder="user@example.com"
+                               oninput="validateUserEmail(this)">
+                        <div id="user-email-feedback" class="text-sm mt-1 hidden">
+                            <span class="text-green-600">✓ Valid email format</span>
+                        </div>
+                        <div id="user-email-error" class="text-sm text-red-600 mt-1 hidden">
+                            Please enter a valid email address
+                        </div>
+                        <div id="email-checking" class="text-sm text-blue-600 mt-1 hidden">
+                            <div class="spinner inline-block mr-1"></div>Checking email availability...
+                        </div>
+                        <div id="email-exists-error" class="text-sm text-red-600 mt-1 hidden">
+                            This email is already registered
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Role <span class="text-red-500">*</span></label>
+                        <select id="create-user-role"
+                                class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-brand-blue focus:border-brand-blue"
+                                onchange="validateUserRole(this)">
+                            <option value="">Select role...</option>
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                        <div id="role-feedback" class="text-sm mt-1 hidden">
+                            <span class="text-green-600">✓ Role selected</span>
+                        </div>
+                        <div id="role-error" class="text-sm text-red-600 mt-1 hidden">
+                            Please select a role
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 p-3 rounded-md">
+                        <div class="flex items-start space-x-2">
+                            <div class="text-blue-600 mt-0.5">ℹ️</div>
+                            <p class="text-sm text-blue-700">A temporary password will be generated and sent to the user's email address.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Success/Error Messages -->
+                    <div id="create-user-success" class="bg-green-50 border border-green-200 rounded-md p-3 hidden">
+                        <div class="text-green-800 text-sm">
+                            ✓ User created successfully! Credentials have been sent via email.
+                        </div>
+                    </div>
+                    <div id="create-user-error" class="bg-red-50 border border-red-200 rounded-md p-3 hidden">
+                        <div class="text-red-800 text-sm">
+                            ❌ Failed to create user. Please try again.
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="px-6 py-3 border-t flex justify-end space-x-3">
+                <button onclick="hideCreateUser()" class="px-4 py-2 text-gray-600 hover:text-gray-800">Cancel</button>
+                <button onclick="createUser()" id="create-user-btn" class="bg-gray-400 text-white px-4 py-2 rounded-md cursor-not-allowed" disabled>
+                    <span id="create-user-text">Create User</span>
+                    <div id="create-user-spinner" class="spinner ml-1 hidden"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global validation state
+        let validationState = {
+            loginEmailValid: false,
+            loginPasswordValid: false,
+            noteTitle: false,
+            noteCategory: false,
+            noteContent: false,
+            userName: false,
+            userEmail: false,
+            userRole: false
+        };
+
+        // Screen management
+        function showScreen(screenId) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.add('hidden');
+            });
+            
+            // Show selected screen
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // Login Validation Functions
+        function validateEmail(input) {
+            const email = input.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValid = emailRegex.test(email);
+            
+            validationState.loginEmailValid = isValid;
+            
+            if (email === '') {
+                // Reset state
+                input.classList.remove('validation-success', 'validation-error');
+                hideElement('email-feedback');
+                hideElement('email-error');
+            } else if (isValid) {
+                input.classList.add('validation-success');
+                input.classList.remove('validation-error');
+                showElement('email-feedback');
+                hideElement('email-error');
+            } else {
+                input.classList.add('validation-error');
+                input.classList.remove('validation-success');
+                hideElement('email-feedback');
+                showElement('email-error');
+            }
+            
+            updateLoginButton();
+        }
+
+        function validatePassword(input) {
+            const password = input.value;
+            const isValid = password.length >= 8;
+            
+            validationState.loginPasswordValid = isValid;
+            
+            if (password === '') {
+                input.classList.remove('validation-success', 'validation-error');
+                hideElement('password-feedback');
+                hideElement('password-error');
+            } else if (isValid) {
+                input.classList.add('validation-success');
+                input.classList.remove('validation-error');
+                showElement('password-feedback');
+                hideElement('password-error');
+            } else {
+                input.classList.add('validation-error');
+                input.classList.remove('validation-success');
+                hideElement('password-feedback');
+                showElement('password-error');
+            }
+            
+            updateLoginButton();
+        }
+
+        function updateLoginButton() {
+            const btn = document.getElementById('login-btn');
+            const isValid = validationState.loginEmailValid && validationState.loginPasswordValid;
+            
+            if (isValid) {
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-brand-blue', 'hover:bg-blue-700');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.remove('bg-brand-blue', 'hover:bg-blue-700');
+            }
+        }
+
+        function attemptLogin() {
+            if (!validationState.loginEmailValid || !validationState.loginPasswordValid) return;
+            
+            // Show loading state
+            showElement('login-spinner');
+            document.getElementById('login-text').textContent = 'Logging in...';
+            document.getElementById('login-btn').disabled = true;
+            hideElement('login-error');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Simulate error for demo (you could make this succeed sometimes)
+                if (Math.random() > 0.7) {
+                    // Success
+                    showElement('login-success');
+                    setTimeout(() => showScreen('dashboard'), 1500);
+                } else {
+                    // Error
+                    showElement('login-error');
+                    document.getElementById('login-text').textContent = 'LOGIN';
+                    hideElement('login-spinner');
+                    document.getElementById('login-btn').disabled = false;
+                }
+            }, 2000);
+        }
+
+        function clearLoginError() {
+            hideElement('login-error');
+        }
+
+        function togglePassword() {
+            const input = document.getElementById('password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // Utility functions
+        function showElement(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function hideElement(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        // Note Editor Validation Functions
+        function validateNoteTitle(input) {
+            const title = input.value.trim();
+            const isValid = title.length >= 2 && title.length <= 200;
+            
+            validationState.noteTitle = isValid;
+            document.getElementById('title-counter').textContent = `${title.length}/200`;
+            
+            if (title === '') {
+                hideElement('title-feedback');
+                hideElement('title-error');
+            } else if (isValid) {
+                showElement('title-feedback');
+                hideElement('title-error');
+            } else {
+                hideElement('title-feedback');
+                showElement('title-error');
+            }
+            
+            updateNoteSaveButton();
+        }
+
+        function validateNoteCategory(select) {
+            const isValid = select.value !== '';
+            validationState.noteCategory = isValid;
+            
+            if (isValid) {
+                showElement('category-check');
+            } else {
+                hideElement('category-check');
+            }
+            
+            updateNoteSaveButton();
+        }
+
+        function validateNoteContent(textarea) {
+            const content = textarea.value.trim();
+            const isValid = content.length >= 10;
+            const charCount = content.length;
+            const displayCount = charCount > 1000 ? `${Math.floor(charCount/1000)}k` : charCount;
+            
+            validationState.noteContent = isValid;
+            document.getElementById('content-char-count').textContent = `${displayCount}/50k`;
+            
+            if (content === '') {
+                hideElement('content-validation');
+            } else {
+                showElement('content-validation');
+                if (isValid) {
+                    showElement('content-success');
+                    hideElement('content-error');
+                } else {
+                    hideElement('content-success');
+                    showElement('content-error');
+                }
+            }
+            
+            updateNoteSaveButton();
+        }
+
+        function updateNoteSaveButton() {
+            const btn = document.getElementById('save-note-btn');
+            const isValid = validationState.noteTitle && validationState.noteCategory && validationState.noteContent;
+            
+            if (isValid) {
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-brand-blue', 'hover:bg-blue-700');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.remove('bg-brand-blue', 'hover:bg-blue-700');
+            }
+        }
+
+        // Create User Validation Functions
+        function validateUserName(input) {
+            const name = input.value.trim();
+            const isValid = name.length >= 2 && name.length <= 50;
+            
+            validationState.userName = isValid;
+            
+            if (name === '') {
+                hideElement('name-feedback');
+                hideElement('name-error');
+            } else if (isValid) {
+                showElement('name-feedback');
+                hideElement('name-error');
+            } else {
+                hideElement('name-feedback');
+                showElement('name-error');
+            }
+            
+            updateCreateUserButton();
+        }
+
+        function validateUserEmail(input) {
+            const email = input.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const isValid = emailRegex.test(email);
+            
+            validationState.userEmail = isValid;
+            
+            if (email === '') {
+                hideElement('user-email-feedback');
+                hideElement('user-email-error');
+                hideElement('email-checking');
+                hideElement('email-exists-error');
+            } else if (isValid) {
+                showElement('user-email-feedback');
+                hideElement('user-email-error');
+                // Simulate email uniqueness check
+                showElement('email-checking');
+                setTimeout(() => {
+                    hideElement('email-checking');
+                    if (Math.random() > 0.8) {
+                        showElement('email-exists-error');
+                        validationState.userEmail = false;
+                    }
+                    updateCreateUserButton();
+                }, 1000);
+            } else {
+                hideElement('user-email-feedback');
+                showElement('user-email-error');
+                hideElement('email-checking');
+                hideElement('email-exists-error');
+            }
+            
+            updateCreateUserButton();
+        }
+
+        function validateUserRole(select) {
+            const isValid = select.value !== '';
+            validationState.userRole = isValid;
+            
+            if (isValid) {
+                showElement('role-feedback');
+                hideElement('role-error');
+            } else {
+                hideElement('role-feedback');
+                showElement('role-error');
+            }
+            
+            updateCreateUserButton();
+        }
+
+        function updateCreateUserButton() {
+            const btn = document.getElementById('create-user-btn');
+            const isValid = validationState.userName && validationState.userEmail && validationState.userRole;
+            
+            if (isValid) {
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-brand-blue', 'hover:bg-blue-700');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.remove('bg-brand-blue', 'hover:bg-blue-700');
+            }
+        }
+
+        function createUser() {
+            if (!validationState.userName || !validationState.userEmail || !validationState.userRole) return;
+            
+            // Show loading state
+            showElement('create-user-spinner');
+            document.getElementById('create-user-text').textContent = 'Creating...';
+            document.getElementById('create-user-btn').disabled = true;
+            
+            // Simulate API call
+            setTimeout(() => {
+                if (Math.random() > 0.3) {
+                    // Success
+                    showElement('create-user-success');
+                    hideElement('create-user-error');
+                    setTimeout(() => hideCreateUser(), 2000);
+                } else {
+                    // Error
+                    showElement('create-user-error');
+                    hideElement('create-user-success');
+                }
+                
+                // Reset button
+                hideElement('create-user-spinner');
+                document.getElementById('create-user-text').textContent = 'Create User';
+                document.getElementById('create-user-btn').disabled = false;
+            }, 1500);
+        }
+
+        // AI Chat Functions
+        function updateChatInput(textarea) {
+            const text = textarea.value;
+            const btn = document.getElementById('send-chat-btn');
+            document.getElementById('chat-char-count').textContent = `${text.length}/1000`;
+            
+            if (text.trim().length > 0) {
+                btn.disabled = false;
+                btn.classList.remove('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.add('bg-brand-blue', 'hover:bg-blue-700');
+            } else {
+                btn.disabled = true;
+                btn.classList.add('bg-gray-400', 'cursor-not-allowed');
+                btn.classList.remove('bg-brand-blue', 'hover:bg-blue-700');
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            if (!message) return;
+            
+            // Add user message to chat
+            // Show AI thinking state
+            showElement('send-spinner');
+            document.getElementById('send-text').textContent = 'Sending...';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                hideElement('send-spinner');
+                document.getElementById('send-text').textContent = 'Send';
+                input.value = '';
+                updateChatInput(input);
+            }, 2000);
+        }
+
+        function insertQuickPrompt(prompt) {
+            document.getElementById('chat-input').value = prompt;
+            updateChatInput(document.getElementById('chat-input'));
+        }
+
+        function clearChatHistory() {
+            // Implementation for clearing chat
+        }
+
+        function attachContext() {
+            // Implementation for attaching note context
+        }
+
+        // AI Features for Note Editor
+        function askAI() {
+            // Switch to AI chat with current note context
+            showScreen('ai-chat');
+        }
+
+        function generateSummary() {
+            showElement('ai-suggestions');
+        }
+
+        function suggestTags() {
+            // AI tag suggestion logic
+        }
+
+        function explainSelection() {
+            // Explain selected text
+        }
+
+        function improveText() {
+            // AI text improvement
+        }
+
+        function handleTextSelection() {
+            // Handle text selection for context menu
+        }
+
+        function applySuggestion() {
+            hideElement('ai-suggestions');
+        }
+
+        function hideSuggestions() {
+            hideElement('ai-suggestions');
+        }
+
+        // Modal functions
+        function showNoteEditor() {
+            document.getElementById('note-editor-modal').classList.remove('hidden');
+            document.getElementById('note-editor-modal').classList.add('flex');
+        }
+
+        function hideNoteEditor() {
+            document.getElementById('note-editor-modal').classList.add('hidden');
+            document.getElementById('note-editor-modal').classList.remove('flex');
+        }
+
+        function showNoteDetail() {
+            document.getElementById('note-detail-modal').classList.remove('hidden');
+            document.getElementById('note-detail-modal').classList.add('flex');
+        }
+
+        function hideNoteDetail() {
+            document.getElementById('note-detail-modal').classList.add('hidden');
+            document.getElementById('note-detail-modal').classList.remove('flex');
+        }
+
+        function showCreateUser() {
+            document.getElementById('create-user-modal').classList.remove('hidden');
+            document.getElementById('create-user-modal').classList.add('flex');
+        }
+
+        function hideCreateUser() {
+            document.getElementById('create-user-modal').classList.add('hidden');
+            document.getElementById('create-user-modal').classList.remove('flex');
+        }
+
+        // Initialize with login screen
+        showScreen('login');
+    </script>
+</body>
+</html>
